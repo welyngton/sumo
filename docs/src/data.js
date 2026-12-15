@@ -1,0 +1,172 @@
+// Dados do jogo: rikishi, golpes, kimarite (técnicas vencedoras) e glossário.
+
+export const RANKS = {
+  yokozuna: { name: 'Yokozuna', kanji: '横綱', order: 5 },
+  ozeki: { name: 'Ōzeki', kanji: '大関', order: 4 },
+  sekiwake: { name: 'Sekiwake', kanji: '関脇', order: 3 },
+  komusubi: { name: 'Komusubi', kanji: '小結', order: 2 },
+  maegashira: { name: 'Maegashira', kanji: '前頭', order: 1 },
+};
+
+// Atributos de 1 a 5. power = força de empurrão, weight = peso (resiste a empurrões),
+// speed = velocidade, tech = técnica (arremessos e esquivas).
+export const ROSTER = [
+  {
+    id: 'takanoyama', shikona: 'TAKANOYAMA', kanji: '鷹ノ山', rank: 'ozeki', heya: 'Washio-beya',
+    style: 'Yotsu-zumo (luta pelo mawashi)', signature: 'Yorikiri',
+    power: 4, weight: 3, speed: 3, tech: 4,
+    body: { s: 1.0, w: 1.0, skin: '#e0a57e', mawashi: '#26306e', hair: 'oicho' },
+    bio: 'Equilibrado e paciente. Agarra o mawashi e conduz o rival até a borda.',
+  },
+  {
+    id: 'kairyu', shikona: 'KAIRYŪ', kanji: '海龍', rank: 'sekiwake', heya: 'Uminami-beya',
+    style: 'Oshi-zumo (empurrões e tsuppari)', signature: 'Tsukidashi',
+    power: 5, weight: 4, speed: 2, tech: 2,
+    body: { s: 1.03, w: 1.16, skin: '#d99a72', mawashi: '#6b2a7a', hair: 'oicho' },
+    bio: 'Uma tempestade de palmas. Não deixa ninguém chegar perto do seu cinto.',
+  },
+  {
+    id: 'hayate', shikona: 'HAYATE', kanji: '疾風', rank: 'komusubi', heya: 'Kazekiri-beya',
+    style: 'Técnico (henka, hatakikomi)', signature: 'Hatakikomi',
+    power: 2, weight: 2, speed: 5, tech: 5,
+    body: { s: 0.9, w: 0.86, skin: '#ebb48c', mawashi: '#1f6b47', hair: 'chon' },
+    bio: 'Pequeno e veloz. Usa a força do adversário contra ele mesmo.',
+  },
+  {
+    id: 'ganseki', shikona: 'GANSEKI', kanji: '岩石', rank: 'sekiwake', heya: 'Iwakura-beya',
+    style: 'Gigante (peso e pressão)', signature: 'Oshidashi',
+    power: 4, weight: 5, speed: 1, tech: 2,
+    body: { s: 1.14, w: 1.22, skin: '#c98d68', mawashi: '#2a2a2e', hair: 'oicho' },
+    bio: 'Uma montanha que anda. Quase impossível de mover.',
+  },
+  {
+    id: 'akagane', shikona: 'AKAGANE', kanji: '赤鐵', rank: 'maegashira', heya: 'Tetsuyama-beya',
+    style: 'Arremessador (nage-waza)', signature: 'Uwatenage',
+    power: 4, weight: 3, speed: 3, tech: 4,
+    body: { s: 1.0, w: 1.05, skin: '#e3a882', mawashi: '#9a2222', hair: 'oicho' },
+    bio: 'Jovem e ousado. Sonha com o kinboshi: vencer um yokozuna.',
+  },
+  {
+    id: 'tenrai', shikona: 'TENRAI', kanji: '天雷', rank: 'yokozuna', heya: 'Raiden-beya',
+    style: 'Yokozuna completo', signature: 'Uwatenage',
+    power: 5, weight: 4, speed: 4, tech: 4,
+    body: { s: 1.07, w: 1.1, skin: '#dca07a', mawashi: '#b8902a', hair: 'oicho', yokozuna: true },
+    bio: 'O grande campeão. Ninguém o derruba há três basho.',
+  },
+];
+
+// Golpes. Tempos em quadros (60 por segundo). range = alcance além do corpo, em px de tela.
+export const MOVES = {
+  tsuppari: { name: 'Tsuppari', startup: 5, active: 3, recovery: 9, range: 34, dmg: 5, push: 4.6, hitstun: 13, blockstun: 9, kiai: 5, frames: ['tsup0', 'tsup1'], sfx: 'slap', chain: true, kd: 'tsukitaoshi' },
+  oshi: { name: 'Oshi', startup: 10, active: 4, recovery: 16, range: 30, dmg: 10, push: 7.5, hitstun: 18, blockstun: 12, kiai: 7, frames: ['oshi0', 'oshi1'], sfx: 'thud', kd: 'oshitaoshi', lunge: 1.5 },
+  grab: { name: 'Mawashi', startup: 6, active: 3, recovery: 22, range: 16, grab: true, frames: ['grab0', 'grab1'], sfx: 'cloth' },
+  tsukidashi: { name: 'Tsukidashi', startup: 12, active: 7, recovery: 22, range: 36, dmg: 16, push: 11, hitstun: 24, blockstun: 16, kiai: 8, frames: ['oshi0', 'tsup1'], sfx: 'slapBig', lunge: 4.2, kd: 'tsukitaoshi', special: true },
+  kachiage: { name: 'Kachiage', startup: 6, active: 5, recovery: 22, range: 26, dmg: 13, push: 5, hitstun: 34, blockstun: 14, kiai: 8, frames: ['kachi0', 'kachi1'], sfx: 'thud', antiGrab: true, kd: 'oshitaoshi', special: true },
+  hatakikomi: { name: 'Hatakikomi', startup: 5, active: 9, recovery: 26, range: 34, dmg: 22, push: -1.5, hitstun: 30, blockstun: 12, kiai: 10, frames: ['hataki0', 'hataki1'], sfx: 'slapBig', retreat: 2.2, slapDown: true, special: true },
+  super: { name: 'Arashi Tsuppari', startup: 8, active: 46, recovery: 18, range: 36, dmg: 4.5, push: 3.6, hitstun: 10, blockstun: 8, kiai: 0, frames: ['tsup1', 'tsup2'], sfx: 'slap', multi: 5, lunge: 2.6, armor: true, kd: 'tsukitaoshi', special: true },
+  tachiai: { name: 'Tachiai', dmg: 12, push: 6, hitstun: 14, blockstun: 10, kiai: 10, sfx: 'thudBig' },
+};
+
+export const KIMARITE = {
+  oshidashi: { name: 'Oshidashi', kanji: '押し出し', kana: 'おしだし', desc: 'Empurrou o rival para fora do dohyō, sem segurar o mawashi.' },
+  yorikiri: { name: 'Yorikiri', kanji: '寄り切り', kana: 'よりきり', desc: 'Segurando o mawashi, forçou o rival para fora.' },
+  tsukidashi: { name: 'Tsukidashi', kanji: '突き出し', kana: 'つきだし', desc: 'Tirou o rival do dohyō com golpes de palma.' },
+  oshitaoshi: { name: 'Oshitaoshi', kanji: '押し倒し', kana: 'おしたおし', desc: 'Empurrou até derrubar o rival.' },
+  tsukitaoshi: { name: 'Tsukitaoshi', kanji: '突き倒し', kana: 'つきたおし', desc: 'Derrubou o rival com golpes de palma.' },
+  yoritaoshi: { name: 'Yoritaoshi', kanji: '寄り倒し', kana: 'よりたおし', desc: 'Agarrado ao mawashi, avançou até derrubar o rival.' },
+  uwatenage: { name: 'Uwatenage', kanji: '上手投げ', kana: 'うわてなげ', desc: 'Arremesso com o braço por cima, pegando o mawashi por fora.' },
+  shitatenage: { name: 'Shitatenage', kanji: '下手投げ', kana: 'したてなげ', desc: 'Arremesso com o braço por baixo, pegando o mawashi por dentro.' },
+  hatakikomi: { name: 'Hatakikomi', kanji: '叩き込み', kana: 'はたきこみ', desc: 'Recuou e bateu nas costas do rival, que caiu para a frente.' },
+  okuridashi: { name: 'Okuridashi', kanji: '送り出し', kana: 'おくりだし', desc: 'Empurrou o rival para fora pelas costas.' },
+  tsukiotoshi: { name: 'Tsukiotoshi', kanji: '突き落とし', kana: 'つきおとし', desc: 'Empurrou o lado do rival desequilibrado até ele cair.' },
+  isamiashi: { name: 'Isamiashi', kanji: '勇み足', kana: 'いさみあし', desc: 'Derrota por pisar fora ao avançar demais (não-técnica).' },
+  fumidashi: { name: 'Fumidashi', kanji: '踏み出し', kana: 'ふみだし', desc: 'Derrota por pisar fora de costas sozinho (não-técnica).' },
+};
+
+// Glossário apresentado no menu. cat: tec (técnicas), termo, arte (rituais).
+export const GLOSSARY = [
+  // Técnicas do jogo
+  { cat: 'tec', term: 'Tsuppari', kanji: '突っ張り', desc: 'Sequência rápida de golpes com a palma da mão aberta contra o peito ou rosto do adversário.', how: 'J (aperte várias vezes para encadear)' },
+  { cat: 'tec', term: 'Oshi', kanji: '押し', desc: 'Empurrão com as duas mãos. Base do oshi-zumo, o estilo de empurrar.', how: 'K' },
+  { cat: 'tec', term: 'Tachiai', kanji: '立ち合い', desc: 'O choque inicial, quando os dois rikishi saem do agachamento ao mesmo tempo.', how: 'Após "Hakkeyoi!", aperte → ou um golpe. Quem reage primeiro ganha vantagem.' },
+  { cat: 'tec', term: 'Henka', kanji: '変化', desc: 'Esquiva lateral, geralmente no tachiai. Legal, mas mal vista pela plateia.', how: 'W (↑)' },
+  { cat: 'tec', term: 'Kachiage', kanji: 'かち上げ', desc: 'Golpe ascendente com o antebraço, para levantar e parar o adversário que avança.', how: '→ ↓ ↘ + K (vence agarrões)' },
+  { cat: 'tec', term: 'Tsukidashi', kanji: '突き出し', desc: 'Empurrar para fora do dohyō com golpes de palma.', how: '↓ ↘ → + J (investida com palmas)' },
+  { cat: 'tec', term: 'Hatakikomi', kanji: '叩き込み', desc: 'Recuar e bater nas costas do adversário que avança, derrubando-o.', how: '↓ ↙ ← + J (contra quem ataca)' },
+  { cat: 'tec', term: 'Yorikiri', kanji: '寄り切り', desc: 'Forçar o adversário para fora segurando o mawashi. A técnica vencedora mais comum.', how: 'Agarre com L e segure → (aperte L para ganhar força)' },
+  { cat: 'tec', term: 'Uwatenage', kanji: '上手投げ', desc: 'Arremesso com a pegada por cima (uwate), por fora do braço do adversário.', how: 'Agarrado: ← + L (funciona com o rival sem equilíbrio)' },
+  { cat: 'tec', term: 'Shitatenage', kanji: '下手投げ', desc: 'Arremesso com a pegada por baixo (shitate), por dentro do braço do adversário.', how: 'Agarrado: ↓ + L' },
+  { cat: 'tec', term: 'Oshidashi', kanji: '押し出し', desc: 'Empurrar o adversário para fora sem segurar o mawashi.', how: 'Empurre com K/J até a borda' },
+  { cat: 'tec', term: 'Okuridashi', kanji: '送り出し', desc: 'Empurrar o adversário para fora pelas costas, depois que ele se vira.', how: 'Acerte o rival de costas (ex.: depois de um henka)' },
+  { cat: 'tec', term: 'Oshitaoshi / Tsukitaoshi', kanji: '押し倒し・突き倒し', desc: 'Derrubar o adversário com empurrões ou golpes de palma.', how: 'Golpeie um rival com o equilíbrio zerado' },
+  { cat: 'tec', term: 'Yoritaoshi', kanji: '寄り倒し', desc: 'Forçar o adversário para trás segurando o mawashi até ele cair.', how: 'Conduza no agarrão um rival sem equilíbrio' },
+  { cat: 'tec', term: 'Arashi Tsuppari (Kiai)', kanji: '嵐突っ張り', desc: 'Golpe especial do jogo: uma tempestade de tsuppari com o espírito de luta (kiai) no máximo.', how: 'U com a barra KIAI cheia' },
+  { cat: 'tec', term: 'Isamiashi / Fumidashi', kanji: '勇み足・踏み出し', desc: 'Não-técnicas: perder por pisar fora sozinho, avançando (isamiashi) ou recuando (fumidashi).', how: 'Cuidado com a borda!' },
+  { cat: 'tec', term: 'Yotsu-zumo / Oshi-zumo', kanji: '四つ相撲・押し相撲', desc: 'Os dois grandes estilos: lutar agarrado ao mawashi ou à distância, empurrando.', how: 'Cada rikishi tem um estilo preferido' },
+  { cat: 'tec', term: 'Harite', kanji: '張り手', desc: 'Tapa com a mão aberta no rosto ou pescoço do adversário, comum no tachiai.' },
+  { cat: 'tec', term: 'Hikiotoshi', kanji: '引き落とし', desc: 'Puxar o adversário para a frente e para baixo, derrubando-o (primo do hatakikomi).' },
+  { cat: 'tec', term: 'Kotenage', kanji: '小手投げ', desc: 'Arremesso prendendo o braço do adversário por cima, sem segurar o mawashi.' },
+  { cat: 'tec', term: 'Waza', kanji: '技', desc: 'Técnica. O conjunto de waza vencedoras são os kimarite.' },
+  // Termos
+  { cat: 'termo', term: 'Rikishi', kanji: '力士', desc: 'Lutador de sumô profissional.' },
+  { cat: 'termo', term: 'Dohyō', kanji: '土俵', desc: 'O ringue: plataforma de argila com um círculo de 4,55 m marcado por fardos de palha.' },
+  { cat: 'termo', term: 'Tawara', kanji: '俵', desc: 'Fardos de palha de arroz que formam a borda do dohyō.' },
+  { cat: 'termo', term: 'Shikiri-sen', kanji: '仕切り線', desc: 'As duas linhas brancas no centro do dohyō, atrás das quais os rikishi se agacham.' },
+  { cat: 'termo', term: 'Mawashi', kanji: '廻し', desc: 'O cinto de seda (ou lona) usado na luta. Agarrá-lo é a chave do yotsu-zumo.' },
+  { cat: 'termo', term: 'Sagari', kanji: '下がり', desc: 'Cordões endurecidos presos na frente do mawashi.' },
+  { cat: 'termo', term: 'Gyōji', kanji: '行司', desc: 'O árbitro, vestido como um nobre antigo, que comanda a luta e aponta o vencedor.' },
+  { cat: 'termo', term: 'Gunbai', kanji: '軍配', desc: 'O leque de guerra do gyōji, usado para indicar o vencedor.' },
+  { cat: 'termo', term: 'Hakkeyoi!', kanji: 'はっけよい', desc: 'Grito do gyōji para animar os lutadores quando estão parados.' },
+  { cat: 'termo', term: 'Nokotta!', kanji: '残った', desc: '"Ainda está dentro!" — grito do gyōji enquanto ninguém perdeu.' },
+  { cat: 'termo', term: 'Matta', kanji: '待った', desc: 'Largada falsa no tachiai; a luta é recomeçada.' },
+  { cat: 'termo', term: 'Shōbu ari', kanji: '勝負あり', desc: '"Temos um resultado" — a luta terminou.' },
+  { cat: 'termo', term: 'Kimarite', kanji: '決まり手', desc: 'A técnica que decidiu a luta, anunciada ao final. Há 82 oficiais.' },
+  { cat: 'termo', term: 'Mono-ii', kanji: '物言い', desc: 'Contestação dos juízes quando o resultado não está claro.' },
+  { cat: 'termo', term: 'Torinaoshi', kanji: '取り直し', desc: 'Nova luta, quando os juízes não conseguem decidir o vencedor.' },
+  { cat: 'termo', term: 'Shimpan', kanji: '審判', desc: 'Os juízes sentados ao redor do dohyō.' },
+  { cat: 'termo', term: 'Higashi / Nishi', kanji: '東・西', desc: 'Leste e oeste: os dois lados do banzuke e do dohyō.' },
+  { cat: 'termo', term: 'Banzuke', kanji: '番付', desc: 'A lista oficial de classificação dos rikishi.' },
+  { cat: 'termo', term: 'Yokozuna', kanji: '横綱', desc: 'Grande campeão, o posto mais alto do sumô.' },
+  { cat: 'termo', term: 'Ōzeki', kanji: '大関', desc: 'Campeão, segundo posto mais alto.' },
+  { cat: 'termo', term: 'Sekiwake / Komusubi', kanji: '関脇・小結', desc: 'Terceiro e quarto postos (san\'yaku).' },
+  { cat: 'termo', term: 'Maegashira', kanji: '前頭', desc: 'Lutadores da primeira divisão abaixo do san\'yaku.' },
+  { cat: 'termo', term: 'Shikona', kanji: '四股名', desc: 'O nome de luta do rikishi.' },
+  { cat: 'termo', term: 'Heya', kanji: '部屋', desc: 'O estábulo onde os rikishi moram e treinam.' },
+  { cat: 'termo', term: 'Basho', kanji: '場所', desc: 'Torneio oficial de 15 dias. No jogo, um torneio de 5 lutas.' },
+  { cat: 'termo', term: 'Shiroboshi / Kuroboshi', kanji: '白星・黒星', desc: 'Estrela branca (vitória) e estrela preta (derrota).' },
+  { cat: 'termo', term: 'Kachi-koshi / Make-koshi', kanji: '勝ち越し・負け越し', desc: 'Terminar o basho com mais vitórias / mais derrotas.' },
+  { cat: 'termo', term: 'Yūshō', kanji: '優勝', desc: 'O título do torneio. Zenshō yūshō = campeão sem nenhuma derrota.' },
+  { cat: 'termo', term: 'Kinboshi', kanji: '金星', desc: '"Estrela de ouro": vitória de um maegashira sobre um yokozuna.' },
+  { cat: 'termo', term: 'Kenshō-kin', kanji: '懸賞金', desc: 'Prêmios em dinheiro de patrocinadores, entregues ao vencedor sobre o gunbai.' },
+  { cat: 'termo', term: 'Zabuton', kanji: '座布団', desc: 'Almofadas que a plateia joga no dohyō quando um yokozuna perde.' },
+  { cat: 'termo', term: 'Tsuriyane', kanji: '吊り屋根', desc: 'O telhado estilo santuário xintoísta suspenso sobre o dohyō, com quatro borlas coloridas.' },
+  { cat: 'termo', term: 'Ōichō-mage / Chonmage', kanji: '大銀杏・丁髷', desc: 'Os penteados: o coque em forma de folha de ginkgo dos sekitori e o coque simples.' },
+  { cat: 'termo', term: 'Sumotori', kanji: '相撲取り', desc: 'Outro nome para o lutador de sumô (rikishi).' },
+  { cat: 'termo', term: 'Sekitori', kanji: '関取', desc: 'Rikishi das duas divisões mais altas (makuuchi e jūryō), que recebem salário.' },
+  { cat: 'termo', term: 'Makuuchi / Jūryō', kanji: '幕内・十両', desc: 'A primeira e a segunda divisão do sumô profissional.' },
+  { cat: 'termo', term: 'Makushita, Sandanme, Jonidan, Jonokuchi', kanji: '幕下・三段目・序二段・序ノ口', desc: 'As divisões inferiores, da terceira à sexta.' },
+  { cat: 'termo', term: "San'yaku", kanji: '三役', desc: 'Os postos de elite abaixo do yokozuna: ōzeki, sekiwake e komusubi.' },
+  { cat: 'termo', term: 'Fusenshō', kanji: '不戦勝', desc: 'Vitória por ausência do adversário (W.O.).' },
+  { cat: 'termo', term: 'Mage', kanji: '髷', desc: 'O coque de cabelo tradicional dos rikishi.' },
+  // Artes e rituais
+  { cat: 'arte', term: 'Rei', kanji: '礼', desc: 'A reverência: o sumô começa e termina com respeito ao adversário.' },
+  { cat: 'arte', term: 'Shiobarai', kanji: '塩払い', desc: 'O ato de jogar sal para purificar o dohyō antes de cada luta.' },
+  { cat: 'arte', term: 'Shiko', kanji: '四股', desc: 'Levantar bem alto uma perna e pisar com força: aquece o corpo e afasta maus espíritos.' },
+  { cat: 'arte', term: 'Shio', kanji: '塩', desc: 'Sal jogado no dohyō antes da luta para purificá-lo.' },
+  { cat: 'arte', term: 'Chikara-mizu', kanji: '力水', desc: '"Água da força", oferecida ao rikishi para enxaguar a boca antes da luta.' },
+  { cat: 'arte', term: 'Shikiri', kanji: '仕切り', desc: 'Os agachamentos repetidos de preparação, encarando o adversário antes do tachiai.' },
+  { cat: 'arte', term: 'Sonkyo', kanji: '蹲踞', desc: 'Postura agachada nas pontas dos pés, com as costas retas, em sinal de respeito.' },
+  { cat: 'arte', term: 'Chiri-chōzu', kanji: '塵手水', desc: 'Ritual de bater palmas e abrir os braços, mostrando que não há armas escondidas.' },
+  { cat: 'arte', term: 'Dohyō-iri', kanji: '土俵入り', desc: 'Cerimônia de entrada no ringue. A do yokozuna usa a corda tsuna.' },
+  { cat: 'arte', term: 'Yumitori-shiki', kanji: '弓取り式', desc: 'Cerimônia do arco, que encerra cada dia do torneio.' },
+  { cat: 'arte', term: 'Hyōshigi', kanji: '拍子木', desc: 'Blocos de madeira batidos pelos yobidashi para anunciar as lutas.' },
+  { cat: 'arte', term: 'Yobidashi', kanji: '呼出', desc: 'Os anunciadores que chamam os rikishi ao dohyō e cuidam do ringue.' },
+];
+
+export const GLOSSARY_CATS = [
+  { id: 'tec', name: 'TÉCNICAS' },
+  { id: 'termo', name: 'TERMOS' },
+  { id: 'arte', name: 'ARTES E RITUAIS' },
+];
+
+export function charById(id) { return ROSTER.find(c => c.id === id); }
